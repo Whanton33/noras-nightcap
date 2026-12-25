@@ -1,5 +1,14 @@
 name = "noras-nightcap"
+main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [assets]
 directory = "./public"
+
+[[durable_objects.bindings]]
+name = "VOTES"
+class_name = "VoteBook"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VoteBook"]
