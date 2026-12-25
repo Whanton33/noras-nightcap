@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nora's Nightcap</title>
+    <meta
+      name="description"
+      content="Nora's Nightcap is a straight bourbon. Rate four bottle labels and choose the one that should ship."
+    />
+    <meta name="theme-color" content="#110e0c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #110e0c;
+        --panel: #1b1613;
+        --line: #3d342c;
+        --cream: #f3eadc;
+        --mist: #b7a894;
+        --gold: #c9a36a;
+        --wine: #8c3a42;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--cream);
+        font-family: Outfit, sans-serif;
+        line-height: 1.5;
+      }
+      button, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      button:disabled { cursor: default; opacity: 0.4; }
+      header, main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      header { display: flex; align-items: center; height: 64px; }
+      .mark {
+        width: 36px; height: 36px; border: 1px solid var(--gold); border-radius: 999px;
+        display: grid; place-items: center; color: var(--gold); font-family: Fraunces, serif;
+      }
+      .brand { display: flex; gap: 12px; align-items: center; background: none; border: 0; padding: 0; }
+      .brand strong { display: block; font-family: Fraunces, serif; font-weight: 500; font-size: 18px; }
+      .brand span, .kicker { letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); font-size: 12px; }
+      h1, h2 { font-family: Fraunces, serif; font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; margin: 12px 0 0; }
+      h1 { font-size: clamp(48px, 8vw, 84px); }
+      h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; }
+      .gold { color: var(--gold); }
+      .italic { font-style: italic; }
+      .lede { color: var(--mist); font-size: 18px; max-width: 36rem; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .primary, .ghost {
+        border-radius: 999px; padding: 12px 20px; font-size: 14px;
+      }
+      .primary { background: var(--gold); color: var(--ink); border: 0; font-weight: 600; }
+      .primary:hover { background: var(--cream); }
+      .ghost { background: transparent; border: 1px solid var(--line); }
+      .intro, .rate { display: grid; gap: 40px; align-items: center; }
+      .bottles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; }
+      .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
+      .choice, .score {
+        border: 1px solid var(--line); background: transparent; border-radius: 16px; text-align: left;
+      }
+      .choice { padding: 12px; }
+      .choice.on { border-color: var(--gold); background: var(--panel); }
+      .choice strong { display: block; font-family: Fraunces, serif; font-size: 18px; font-weight: 500; }
+      .scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+      .score { height: 48px; border-radius: 12px; background: var(--panel); }
+      .score.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+      .ends { display: flex; justify-content: space-between; color: var(--mist); font-size: 12px; }
+      label { display: grid; gap: 8px; color: var(--mist); font-size: 14px; margin-top: 28px; max-width: 36rem; }
+      textarea {
+        width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--panel);
+        padding: 12px 16px; outline: none; resize: vertical;
+      }
+      textarea:focus, .score:focus-visible, .primary:focus-visible, .ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+      .bar span { display: block; height: 100%; background: var(--gold); }
+      .tally-row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+      .tally-row strong { font-family: Fraunces, serif; font-size: 24px; font-weight: 500; }
+      .note { color: var(--mist); font-size: 14px; }
+      .error { color: var(--gold); }
+      section { padding: 40px 0 72px; }
+      svg.bottle { width: 100%; height: auto; display: block; }
+      .rate svg.bottle { max-height: 420px; width: auto; margin: 0 auto; }
+      @media (min-width: 800px) {
+        .intro, .rate { grid-template-columns: 1.1fr 0.9fr; }
+        .pick-grid { grid-template-columns: repeat(4, 1fr); }
+        .rate { grid-template-columns: auto 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="brand" id="home" type="button">
+        <span class="mark">N</span>
+        <span><strong>Nora’s Nightcap</strong><span>Label survey</span></span>
+      </button>
+    </header>
+    <main id="app"></main>
+    <script>
+      const labels = [
+        ["lamp", "01", "The Lamp", "Cream paper, a small lamp, and the name in a quiet italic."],
+        ["after-dark", "02", "After Dark", "Black label, gold type, and almost nothing else on it."],
+        ["velvet", "03", "Velvet Seal", "A wine ground and a round monogram, like a seal on the glass."],
+        ["letterpress", "04", "Letterpress", "Kraft paper and black ink. No foil, no picture."],
+      ];
+      const faces = {
+        lamp: `<rect x="58" y="196" width="104" height="176" rx="2" fill="#f3eadc"/><rect x="64" y="202" width="92" height="164" fill="none" stroke="#c9a36a" stroke-width="0.8"/><path d="M110 224l16 16H94z" fill="none" stroke="#110e0c" stroke-width="1.2"/><path d="M110 240v16M100 256h20" stroke="#110e0c" stroke-width="1.2"/><text x="110" y="278" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="8" letter-spacing="2.4">NORA’S</text><text x="110" y="302" text-anchor="middle" fill="#110e0c" font-family="Fraunces,serif" font-size="16" font-style="italic">Nightcap</text><path d="M78 314h64" stroke="#c9a36a" stroke-width="0.6"/><text x="110" y="332" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="7" letter-spacing="1.6">STRAIGHT</text><text x="110" y="344" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="7" letter-spacing="1.6">BOURBON</text><text x="110" y="360" text-anchor="middle" fill="#8c3a42" font-family="Outfit,sans-serif" font-size="6" letter-spacing="1.2">94 PROOF</text>`,
+        "after-dark": `<rect x="58" y="196" width="104" height="176" rx="2" fill="#110e0c"/><rect x="66" y="204" width="88" height="160" fill="none" stroke="#c9a36a" stroke-width="0.7"/><circle cx="110" cy="228" r="8" fill="none" stroke="#c9a36a" stroke-width="1.1"/><circle cx="114" cy="226" r="7" fill="#110e0c"/><text x="110" y="268" text-anchor="middle" fill="#c9a36a" font-family="Outfit,sans-serif" font-size="8" letter-spacing="2.6">NORA’S</text><text x="110" y="292" text-anchor="middle" fill="#f3eadc" font-family="Fraunces,serif" font-size="15">Nightcap</text><path d="M84 306h52" stroke="#c9a36a" stroke-width="0.5"/><text x="110" y="328" text-anchor="middle" fill="#c9a36a" font-family="Outfit,sans-serif" font-size="8" letter-spacing="2.2">BOURBON</text><text x="110" y="348" text-anchor="middle" fill="#b7a894" font-family="Outfit,sans-serif" font-size="6" letter-spacing="1.4">AFTER DARK</text>`,
+        velvet: `<rect x="58" y="196" width="104" height="176" rx="2" fill="#8c3a42"/><circle cx="110" cy="238" r="18" fill="none" stroke="#f3eadc" stroke-width="0.8"/><text x="110" y="244" text-anchor="middle" fill="#f3eadc" font-family="Fraunces,serif" font-size="16">N</text><text x="110" y="282" text-anchor="middle" fill="#f3eadc" font-family="Fraunces,serif" font-size="15" font-style="italic">Nightcap</text><text x="110" y="302" text-anchor="middle" fill="#f3eadc" font-family="Outfit,sans-serif" font-size="7" letter-spacing="1.8">NORA’S</text><path d="M80 316h60" stroke="#c9a36a" stroke-width="0.6"/><text x="110" y="336" text-anchor="middle" fill="#f3eadc" font-family="Outfit,sans-serif" font-size="7" letter-spacing="1.4">BOURBON</text><text x="110" y="354" text-anchor="middle" fill="#c9a36a" font-family="Outfit,sans-serif" font-size="6" letter-spacing="1.2">WHISKEY</text>`,
+        letterpress: `<rect x="58" y="196" width="104" height="176" rx="2" fill="#cbb892"/><text x="110" y="250" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="9" letter-spacing="1.5">NORA’S</text><text x="110" y="278" text-anchor="middle" fill="#110e0c" font-family="Fraunces,serif" font-size="18">Nightcap</text><path d="M74 294h72" stroke="#110e0c" stroke-width="0.8"/><text x="110" y="316" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="7" letter-spacing="1.1">STRAIGHT BOURBON</text><text x="110" y="336" text-anchor="middle" fill="#110e0c" font-family="Fraunces,serif" font-size="8" font-style="italic">the last hour</text><text x="110" y="356" text-anchor="middle" fill="#110e0c" font-family="Outfit,sans-serif" font-size="6" letter-spacing="1.4">94 PROOF</text>`,
+      };
+      const glass = `<rect x="92" y="16" width="36" height="18" rx="3" fill="#c9a36a"/><rect x="96" y="32" width="28" height="58" fill="#6e3b1c"/><path d="M96 88h28c16 16 42 34 42 62v286c0 24-20 40-46 40H100c-26 0-46-16-46-40V150c0-28 26-46 42-62z" fill="#8a5a32"/>`;
+      const bottle = (id, title) => `<svg class="bottle" viewBox="0 0 220 500" role="img" aria-label="${title}">${glass}${faces[id]}</svg>`;
+      const key = "noras-nightcap-cloudflare";
+      const state = { step: "intro", index: 0, scores: {}, favorite: "", note: "", error: "" };
+      const saved = JSON.parse(localStorage.getItem(key) || "null");
+      const app = document.querySelector("#app");
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """ }[c]));
+
+      function render() {
+        const [id, num, name, line] = labels[state.index];
+        if (state.step === "intro") {
+          app.innerHTML = `<section class="intro"><div><p class="kicker">Bourbon · four directions</p><h1>Which label <span class="gold italic">should ship?</span></h1><p class="lede">Nora’s Nightcap is a straight bourbon. The juice is set. The bottle is not. Rate how hard each label pulls you off the shelf, then pick the one that ships.</p><div class="row"><button class="primary" id="start" type="button">${saved ? "Revise my ballot" : "Start the survey"}</button>${saved ? `<button class="ghost" id="results" type="button">See my pick</button>` : ""}</div></div><div class="bottles">${labels.map(([i, , n]) => `<div>${bottle(i, n)}</div>`).join("")}</div></section>`;
+        } else if (state.step === "rate") {
+          app.innerHTML = `<section class="rate">${bottle(id, name)}<div><p class="kicker">${num} / 04 · ${name}</p><h2>${line}</h2><p class="note">Would you stop for this bottle?</p><div class="scores">${[1, 2, 3, 4, 5].map((n) => `<button class="score${state.scores[id] === n ? " on" : ""}" data-score="${n}" type="button">${n}</button>`).join("")}</div><div class="ends"><span>I’d pass</span><span>I’d take it</span></div><div class="row"><button class="ghost" id="back" type="button">Back</button><button class="primary" id="next" type="button" ${state.scores[id] ? "" : "disabled"}>${state.index === 3 ? "Choose a winner" : "Next label"}</button></div></div></section>`;
+        } else if (state.step === "pick") {
+          app.innerHTML = `<section><p class="kicker">The one that ships</p><h2>If only one label goes on the bottle, which is it?</h2><div class="pick-grid">${labels.map(([i, , n]) => `<button class="choice${state.favorite === i ? " on" : ""}" data-fav="${i}" type="button">${bottle(i, n)}<strong class="${state.favorite === i ? "gold" : ""}">${n}</strong><span class="note">Shelf ${state.scores[i] || "—"} / 5</span></button>`).join("")}</div><label>A note on the label, if you have one<textarea id="note" maxlength="180" rows="3" placeholder="The lamp is the one. Less gold on the seal.">${esc(state.note)}</textarea><span>Kept on this device. ${state.note.length}/180</span></label>${state.error ? `<p class="error">${esc(state.error)}</p>` : ""}<div class="row"><button class="ghost" id="back" type="button">Back</button><button class="primary" id="cast" type="button">Cast the ballot</button></div></section>`;
+        } else {
+          const mine = labels.find((l) => l[0] === saved.favorite);
+          app.innerHTML = `<section><p class="kicker">Your ballot</p><h2>You shipped <span class="gold">${esc(mine[2])}</span>.</h2><p class="lede">This copy keeps the pick on this device. Send the link, then compare notes in person — it does not pool everyone’s votes.</p><div style="margin-top:32px;display:grid;gap:18px">${labels.map(([i, , n]) => `<div><div class="tally-row"><strong>${n}</strong><span class="note">${saved.scores[i]} / 5 shelf${saved.favorite === i ? " · ships" : ""}</span></div><div class="bar"><span style="width:${saved.scores[i] * 20}%"></span></div></div>`).join("")}</div>${saved.note ? `<p class="lede" style="margin-top:28px">“${esc(saved.note)}”</p>` : ""}<div class="row"><button class="ghost" id="revise" type="button">Revise my ballot</button></div></section>`;
+        }
+        bind();
+      }
+      function bind() {
+        const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+        on("start", () => { state.step = "rate"; state.index = 0; state.error = ""; render(); });
+        on("results", () => { state.step = "results"; render(); });
+        on("home", () => { state.step = "intro"; render(); });
+        on("back", () => {
+          if (state.step === "pick") { state.step = "rate"; state.index = 3; }
+          else if (state.index === 0) state.step = "intro";
+          else state.index -= 1;
+          render();
+        });
+        on("next", () => {
+          if (!state.scores[labels[state.index][0]]) return;
+          if (state.index < 3) state.index += 1;
+          else state.step = "pick";
+          render();
+        });
+        on("cast", () => {
+          const note = document.getElementById("note").value.trim();
+          if (!state.favorite) { state.error = "Choose the label that should ship."; state.note = note; render(); return; }
+          if (/@/.test(note)) { state.error = "Keep the note about the label — no contact details."; state.note = note; render(); return; }
+          const record = { favorite: state.favorite, scores: state.scores, note: note.slice(0, 180) };
+          localStorage.setItem(key, JSON.stringify(record));
+          location.reload();
+        });
+        on("revise", () => { state.step = "rate"; state.index = 0; render(); });
+        document.querySelectorAll("[data-score]").forEach((btn) => {
+          btn.onclick = () => { state.scores[labels[state.index][0]] = Number(btn.dataset.score); render(); };
+        });
+        document.querySelectorAll("[data-fav]").forEach((btn) => {
+          btn.onclick = () => { state.favorite = btn.dataset.fav; const area = document.getElementById("note"); state.note = area ? area.value : state.note; render(); };
+        });
+        const area = document.getElementById("note");
+        if (area) area.oninput = () => { state.note = area.value; document.querySelector("label span").textContent = `Kept on this device. ${area.value.length}/180`; };
+      }
+      document.getElementById("home").onclick = () => { state.step = "intro"; render(); };
+      if (saved) { state.scores = saved.scores; state.favorite = saved.favorite; state.note = saved.note || ""; }
+      render();
+    </script>
+  </body>
+</html>
