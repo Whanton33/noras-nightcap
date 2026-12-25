@@ -122,7 +122,7 @@
       const state = { step: "intro", index: 0, scores: {}, favorite: "", note: "", error: "" };
       const saved = JSON.parse(localStorage.getItem(key) || "null");
       const app = document.querySelector("#app");
-      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """ }[c]));
+      const esc = (s) => s.replace(/[&<>\"]/g, (c) => ({ "&": "\u0026amp;", "<": "\u0026lt;", ">": "\u0026gt;", '"': "\u0026quot;" }[c]));
 
       function render() {
         const [id, num, name, line] = labels[state.index];
