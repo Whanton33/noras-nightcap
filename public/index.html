@@ -8,55 +8,61 @@
     <meta name="theme-color" content="#090807" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
     <style>
-      :root {
-        --ink: #090807;
-        --line: #3a2a1c;
-        --cream: #f3e6d4;
-        --amber: #c9843a;
-        --glow: #e8b06a;
-      }
+      :root { --ink: #090807; --panel: #14110e; --line: #3a2a1c; --cream: #f3e6d4; --mist: #a89078; --amber: #c9843a; --glow: #e8b06a; }
       * { box-sizing: border-box; }
-      html, body { margin: 0; background: var(--ink); color: var(--cream); font-family: Fraunces, Palatino, serif; }
+      html { -webkit-font-smoothing: antialiased; }
+      html, body { margin: 0; height: 100%; }
+      body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px; color: var(--cream); font-family: Outfit, system-ui, sans-serif; background: radial-gradient(ellipse 55% 42% at 50% 42%, color-mix(in srgb, var(--amber) 18%, transparent), transparent 68%), var(--ink); }
+      body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(243,230,212,.05) .55px, transparent .55px); background-size: 3px 3px; }
       button { font: inherit; color: inherit; cursor: pointer; }
       button:disabled { cursor: default; }
-      .sheet { width: min(440px, 100%); height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+      h1 { text-wrap: balance; }
+      .sheet { position: relative; width: min(420px, 100%); height: min(840px, 100%); display: flex; flex-direction: column; background: radial-gradient(ellipse 90% 46% at 50% 36%, color-mix(in srgb, var(--amber) 22%, transparent), transparent 72%), var(--panel); border: 1px solid color-mix(in srgb, var(--amber) 48%, transparent); box-shadow: 0 28px 70px rgba(0,0,0,.45); }
+      .sheet::before { content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--amber) 24%, transparent); pointer-events: none; }
+      .gate { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 28px; }
+      .kicker { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--amber); }
+      .gate h1, .mast h1 { margin: 12px 0 0; font-family: Fraunces, Palatino, serif; font-weight: 500; font-style: italic; font-size: 64px; letter-spacing: -.03em; line-height: .86; }
+      .gate h1 span, .mast h1 span { display: block; margin-bottom: 8px; font-family: Outfit, system-ui, sans-serif; font-style: normal; font-weight: 500; font-size: 13px; letter-spacing: .46em; text-transform: uppercase; color: var(--cream); }
+      .rule { display: flex; align-items: center; gap: 10px; width: 132px; margin: 18px 0 8px; }
+      .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--amber) 75%, transparent); }
+      .rule i { width: 5px; height: 5px; background: var(--amber); transform: rotate(45deg); }
+      .gate-bottle { width: auto; height: min(30dvh, 280px); max-width: 68%; object-fit: contain; margin: 8px 0 4px; }
+      .sub { margin: 0; color: var(--mist); font-size: 15px; }
+      .lock { width: min(250px, 100%); margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+      .lock label { display: grid; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--mist); }
+      .lock input { width: 100%; background: rgba(0,0,0,.35); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius: 0; text-align: center; font: 500 18px/1.4 Fraunces, serif; letter-spacing: .22em; color: var(--cream); padding: 12px 10px; }
+      .lock input:focus { outline: none; border-color: var(--glow); }
+      .enter { min-height: 46px; border: 0; border-radius: 0; background: var(--amber); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+      .lock.deny { animation: deny 420ms ease; }
+      .mast { padding: 26px 24px 0; text-align: center; }
+      .mast h1 { font-size: 42px; }
       .deck { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .deck::-webkit-scrollbar { display: none; }
-      .slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; padding: 20px 18px 0; }
-      .slide img { width: auto; height: min(58dvh, 640px); max-width: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
-      .peek { display: block; width: auto; height: min(28dvh, 280px); max-width: 70%; object-fit: contain; margin: 8px auto 0; }
-      .stamp { position: absolute; top: 28px; right: 28px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: var(--amber); color: var(--ink); font-size: 16px; }
-      .gate { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 28px calc(28px + env(safe-area-inset-bottom)); }
-      .gate-bottle { width: auto; height: min(32dvh, 300px); max-width: 72%; object-fit: contain; margin: 0 0 22px; }
-      .kicker { margin: 0; letter-spacing: 0.28em; text-transform: uppercase; font-size: 11px; line-height: 1.4; color: var(--amber); }
-      .gate h1, .mast h1 { margin: 10px 0 0; font-weight: 500; font-size: 46px; letter-spacing: -0.03em; line-height: 0.95; }
-      .mast { padding: 22px 20px 0; text-align: center; }
-      .mast h1 { font-size: 28px; }
-      .sub { margin: 14px 0 0; color: #a89078; font-size: 16px; line-height: 1.4; }
-      .lock { width: min(260px, 100%); margin-top: 32px; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-      .lock label { width: 100%; display: grid; gap: 8px; letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; color: #a89078; }
-      .lock input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--amber) 65%, transparent); border-radius: 0; text-align: center; font: 500 20px/1.4 Fraunces, serif; letter-spacing: 0.22em; color: var(--cream); padding: 12px 0; }
-      .lock input:focus { outline: none; border-bottom-color: var(--glow); }
-      .enter { min-height: 44px; padding: 10px 28px; border-radius: 999px; border: 1px solid var(--amber); background: transparent; color: var(--cream); letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; }
-      .lock.deny { animation: deny 420ms ease; }
-      .names { list-style: none; margin: 0; padding: 12px 36px calc(28px + env(safe-area-inset-bottom)); text-align: center; }
-      .names button { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: 500 28px/1.3 Fraunces, serif; padding: 18px 8px; min-height: 56px; text-align: center; }
-      .dots { display: flex; justify-content: center; gap: 8px; min-height: 8px; padding-top: 10px; }
+      .slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; padding: 8px 22px 0; }
+      .slide img { width: auto; height: min(52dvh, 560px); max-width: 100%; object-fit: contain; }
+      .peek { display: block; width: auto; height: min(24dvh, 220px); max-width: 58%; object-fit: contain; margin: 12px auto 0; }
+      .stamp { position: absolute; top: 18px; right: 28px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--amber); color: var(--ink); font-family: Fraunces, serif; }
+      .names { list-style: none; margin: 8px 0 0; padding: 0 32px 28px; text-align: center; overflow: auto; }
+      .names button { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); font: 500 26px/1.3 Fraunces, serif; padding: 16px 8px; min-height: 56px; }
+      .dots { display: flex; justify-content: center; gap: 8px; padding: 8px 0 0; }
       .dots i { width: 5px; height: 5px; border-radius: 999px; background: var(--line); }
       .dots i.on { background: var(--amber); }
-      .dock { display: flex; justify-content: center; gap: 28px; padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); }
-      .rank { width: 56px; height: 56px; border-radius: 999px; border: 1px solid var(--amber); background: transparent; color: var(--cream); font: 500 18px/1 Fraunces, serif; }
+      .dock { display: flex; justify-content: center; gap: 12px; padding: 14px 0 22px; }
+      .rank { width: 92px; height: 58px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent); background: transparent; color: var(--cream); }
+      .rank b { font-family: Fraunces, serif; font-size: 18px; font-weight: 500; line-height: 1; }
+      .rank span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
       .rank.on { background: var(--amber); color: var(--ink); }
-      .rank:disabled { opacity: 0.35; }
-      .board { flex: 1; min-height: 0; overflow: auto; padding: 18px 22px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 22px; }
+      .rank.on span { color: var(--ink); }
+      .rank:disabled { opacity: .35; }
+      .board { flex: 1; min-height: 0; overflow: auto; padding: 8px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
       .back { align-self: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--amber); }
-      .score { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; background: none; border: 0; padding: 0; text-align: left; }
-      .score img { width: 72px; height: 108px; object-fit: contain; }
+      .score { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 0 12px; text-align: left; }
+      .score img { width: 64px; height: 96px; object-fit: contain; }
       .bar { height: 2px; background: var(--line); }
       .bar span { display: block; height: 100%; background: var(--amber); }
-      .score b { font-weight: 500; color: var(--glow); font-size: 18px; }
+      .score b { font-family: Fraunces, serif; font-weight: 500; color: var(--glow); font-size: 20px; }
       @keyframes deny { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
       @media (prefers-reduced-motion: reduce) { .lock.deny { animation: none; } }
     </style>
@@ -103,13 +109,13 @@
           return `<figure class="slide"><img src="${label.src}" alt="" />${mark ? `<span class="stamp">${mark}</span>` : ""}</figure>`;
         };
         if (state.phase === "names") {
-          app.innerHTML = `<header class="mast"><p class="kicker">Nora’s Nightcap</p><h1>Your name</h1></header><img class="peek" src="${state.labels[0].src}" alt="" /><ul class="names">${state.voters.map((voter) => `<li><button type="button" data-name="${esc(voter)}">${esc(voter)}</button></li>`).join("")}</ul>`;
+          app.innerHTML = `<header class="mast"><p class="kicker">Nora’s Nightcap</p><h1><span>Choose</span>Your name</h1></header><img class="peek" src="${state.labels[0].src}" alt="" /><ul class="names">${state.voters.map((voter) => `<li><button type="button" data-name="${esc(voter)}">${esc(voter)}</button></li>`).join("")}</ul>`;
         } else if (state.phase === "board") {
           const ranked = [...state.labels].sort((a, b) => points(b.id) - points(a.id));
           const top = Math.max(1, ...state.scores.map((score) => score.points));
-          app.innerHTML = `<div class="board"><header class="mast"><p class="kicker">Nora’s Nightcap</p><h1>The tally</h1></header><button class="back" type="button" aria-label="Back to the bottles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6 9 12l6 6"/></svg></button>${ranked.map((label) => `<button class="score" type="button" data-show="${label.id}"><img src="${label.src}" alt="" /><span class="bar"><span style="width:${(points(label.id) / top) * 100}%"></span></span><b>${points(label.id)}</b></button>`).join("")}</div>`;
+          app.innerHTML = `<div class="board"><header class="mast"><p class="kicker">Nora’s Nightcap</p><h1><span>The room</span>The tally</h1></header><button class="back" type="button" aria-label="Back to the bottles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6 9 12l6 6"/></svg></button>${ranked.map((label) => `<button class="score" type="button" data-show="${label.id}"><img src="${label.src}" alt="" /><span class="bar"><span style="width:${(points(label.id) / top) * 100}%"></span></span><b>${points(label.id)}</b></button>`).join("")}</div>`;
         } else if (state.phase === "lock") {
-          app.innerHTML = `<section class="gate"><img class="gate-bottle" src="${state.labels[0].src}" alt="" /><p class="kicker">Private tasting</p><h1>Nora’s Nightcap</h1><p class="sub">A vote on the bottle.</p><form class="lock${state.deny ? " deny" : ""}"><label>Password<input type="password" autocomplete="current-password" enterkeyhint="go" /></label><button class="enter" type="submit">Enter</button></form></section>`;
+          app.innerHTML = `<section class="gate"><p class="kicker">Private tasting</p><h1><span>Nora’s</span>Nightcap</h1><div class="rule" aria-hidden="true"><i></i></div><img class="gate-bottle" src="${state.labels[0].src}" alt="" /><p class="sub">Before it ships.</p><form class="lock${state.deny ? " deny" : ""}"><label>Password<input type="password" autocomplete="current-password" enterkeyhint="go" /></label><button class="enter" type="submit">Enter</button></form></section>`;
           const input = app.querySelector("input");
           input.focus();
           app.querySelector("form").onsubmit = async (event) => {
@@ -126,9 +132,9 @@
             ? `<div class="dots">${state.labels.map((label, i) => `<i class="${i === state.index ? "on" : ""}"></i>`).join("")}</div>`
             : "";
           const dock = state.name && state.labels.length > 1
-            ? `<div class="dock"><button class="rank${state.first === state.labels[state.index].id ? " on" : ""}" type="button" data-rank="1" ${state.open ? "" : "disabled"}>1</button><button class="rank${state.second === state.labels[state.index].id ? " on" : ""}" type="button" data-rank="2" ${state.open && state.first !== state.labels[state.index].id ? "" : "disabled"}>2</button></div>`
+            ? `<div class="dock"><button class="rank${state.first === state.labels[state.index].id ? " on" : ""}" type="button" data-rank="1" ${state.open ? "" : "disabled"}><b>1</b><span>First</span></button><button class="rank${state.second === state.labels[state.index].id ? " on" : ""}" type="button" data-rank="2" ${state.open && state.first !== state.labels[state.index].id ? "" : "disabled"}><b>2</b><span>Second</span></button></div>`
             : "";
-          app.innerHTML = `<header class="mast"><p class="kicker">Private tasting</p><h1>Nora’s Nightcap</h1></header><div class="deck">${state.labels.map(bottle).join("")}</div>${dots}${dock}`;
+          app.innerHTML = `<header class="mast"><p class="kicker">Private tasting</p><h1><span>Nora’s</span>Nightcap</h1></header><div class="deck">${state.labels.map(bottle).join("")}</div>${dots}${dock}`;
           const deck = app.querySelector(".deck");
           if (deck && state.index) deck.scrollLeft = state.index * deck.clientWidth;
           if (deck) deck.onscroll = () => {
